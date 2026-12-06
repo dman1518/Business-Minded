@@ -4,11 +4,13 @@ const MAX_TEXT = 2_000;
 
 /**
  * Wire-format input for POST /api/clarity-session/intake. Mirrors the
- * 13 fields in ClarityIntakeAnswers exactly (see
- * src/domain/entities/ClarityIntake.ts). Free-text fields require at
- * least one character (the form guides respondents to write
- * "Nothing yet" / "None" rather than leaving a substantive field
- * blank) so an intake can't be submitted mostly empty; only
+ * 14 fields in ClarityIntakeAnswers exactly (see
+ * src/domain/entities/ClarityIntake.ts): the original 13 intake
+ * questions plus `operatesInFlorida`, a required attestation added
+ * 2026-12-06 for the Florida-only founding cohort. Free-text fields
+ * require at least one character (the form guides respondents to
+ * write "Nothing yet" / "None" rather than leaving a substantive
+ * field blank) so an intake can't be submitted mostly empty; only
  * `otherAttendees` is genuinely optional.
  */
 export const SubmitClarityIntakeSchema = z.object({
@@ -48,6 +50,14 @@ export const SubmitClarityIntakeSchema = z.object({
       .max(500)
       .optional()
       .transform((v) => (v && v.length > 0 ? v : null)),
+    // Required Florida-eligibility attestation for the founding cohort.
+    // `.refine(value === true)` (not just `z.boolean()`) so that an
+    // explicit `false` — not only a missing field — is rejected with a
+    // clear, field-specific error, matching how `intakeConsent` is
+    // enforced below.
+    operatesInFlorida: z.boolean().refine((value) => value === true, {
+      message: "The founding rate is currently available to Florida businesses only.",
+    }),
   }),
   intakeConsent: z.boolean().refine((value) => value === true, {
     message: "Please confirm the details above before submitting.",
