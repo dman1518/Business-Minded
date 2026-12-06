@@ -139,6 +139,9 @@ function OfferContent() {
           ) : (
             <p className="text-sm text-muted-foreground">Loading current pricing…</p>
           )}
+          <p className="text-xs text-muted-foreground">
+            Founding-client rate: available to Florida businesses for the first 10 sessions.
+          </p>
 
           {submitError ? <p className="text-sm text-red-600">{submitError}</p> : null}
 
