@@ -26,6 +26,7 @@ interface IntakeAnswers {
   isOwnerOrDecisionMaker: boolean;
   readyToActWithinThirtyDays: boolean;
   otherAttendees: string;
+  operatesInFlorida: boolean;
 }
 
 const EMPTY_ANSWERS: IntakeAnswers = {
@@ -42,6 +43,7 @@ const EMPTY_ANSWERS: IntakeAnswers = {
   isOwnerOrDecisionMaker: true,
   readyToActWithinThirtyDays: true,
   otherAttendees: "",
+  operatesInFlorida: false,
 };
 
 const REVENUE_OPTIONS = ["Pre-revenue", "Under $250K", "$250K–$1M", "$1M–$5M", "$5M–$20M", "Over $20M"];
@@ -112,6 +114,11 @@ function IntakeContent() {
 
     if (!consent) {
       setError("Please confirm the checkbox below before submitting.");
+      return;
+    }
+
+    if (!answers.operatesInFlorida) {
+      setError("The founding rate is currently available to Florida businesses only.");
       return;
     }
 
@@ -319,6 +326,20 @@ function IntakeContent() {
                 placeholder="Names and roles"
               />
             </Field>
+
+            <div className="flex items-start gap-2.5">
+              <input
+                id="operatesInFlorida"
+                type="checkbox"
+                required
+                checked={answers.operatesInFlorida}
+                onChange={(e) => setAnswers((a) => ({ ...a, operatesInFlorida: e.target.checked }))}
+                className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300"
+              />
+              <Label htmlFor="operatesInFlorida" className="text-sm font-normal leading-snug text-muted-foreground">
+                My business operates in Florida.
+              </Label>
+            </div>
 
             <div className="flex items-start gap-2.5 border-t border-border pt-4">
               <input
