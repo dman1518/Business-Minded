@@ -3,4 +3,4 @@
  * we always know which version of the privacy notice a lead agreed to.
  * Bump this whenever the copy at /privacy materially changes.
  */
-export const CURRENT_PRIVACY_POLICY_VERSION = "2026-08-09.v2";
+export const CURRENT_PRIVACY_POLICY_VERSION = "2026-12-06.v3";
