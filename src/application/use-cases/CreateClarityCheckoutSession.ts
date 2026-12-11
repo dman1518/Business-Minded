@@ -18,7 +18,7 @@ export type CreateClarityCheckoutResult =
 
 const PRODUCT_NAME = "Business Clarity Session";
 const PRODUCT_DESCRIPTION =
-  "Private 75-minute session, pre-session intake, written Business Clarity Plan within 24 hours, and one 15-minute follow-up check-in.";
+  "Private 75-minute session, pre-session intake, written Business Clarity Plan within 48 hours of your session, and one 15-minute follow-up check-in.";
 
 /**
  * Use case: starts (or resumes) a Business Clarity Session checkout.
