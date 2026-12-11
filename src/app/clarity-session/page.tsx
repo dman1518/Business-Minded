@@ -118,7 +118,7 @@ function OfferContent() {
           <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
             <li>A short intake so we come prepared, not guessing</li>
             <li>A private 75-minute working session</li>
-            <li>A written Business Clarity Plan delivered within 24 hours</li>
+            <li>A written Business Clarity Plan delivered within 48 hours of your session</li>
             <li>One 15-minute follow-up check-in</li>
           </ul>
         </CardContent>
@@ -141,6 +141,8 @@ function OfferContent() {
           )}
           <p className="text-xs text-muted-foreground">
             Founding-client rate: available to Florida businesses for the first 10 sessions.
+            If simultaneous checkouts slightly overfill the founding cohort, everyone pays the
+            founding price shown at checkout.
           </p>
 
           {submitError ? <p className="text-sm text-red-600">{submitError}</p> : null}
@@ -151,6 +153,38 @@ function OfferContent() {
           <p className="text-center text-xs text-muted-foreground">
             You&apos;ll pay securely via Stripe. Nothing is charged until you complete checkout.
           </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Scheduling, refunds, and rescheduling</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+            <li>
+              We&apos;ll reach out within one business day of your purchase to schedule your
+              session. If we can&apos;t confirm a time within 7 days, you can request a full
+              refund.
+            </li>
+            <li>
+              Your written Business Clarity Plan is delivered by email within 48 hours of your
+              session ending (Eastern).
+            </li>
+            <li>
+              Full refund on request any time before your session is scheduled, or up to 48
+              hours before it starts (Eastern). Within 48 hours, you can reschedule once for
+              free. Within 24 hours, or if you miss the session, the session is forfeited; you
+              may rebook once within 30 days for $100.
+            </li>
+            <li>
+              If we cancel your session or fail to deliver your written plan within 48 hours of
+              the session end (Eastern), you get a full refund on request.
+            </li>
+            <li>
+              Questions? Email hello@bebusinessminded.com — we reply within one business day.
+            </li>
+          </ul>
         </CardContent>
       </Card>
     </main>
